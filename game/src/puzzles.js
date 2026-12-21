@@ -228,7 +228,9 @@ export function hintFor(s) {
   if (!f.cabinetOpen)
     return 'The cabinet wants three numbers. The framed tide chart is in plain sight — high water.';
   if (!f.panelOpen)
-    return 'The fuse panel by the bookshelf is screwed shut. You are carrying the tool for that.';
+    return f.drawerSearched
+      ? 'The fuse panel by the bookshelf is screwed shut. You are carrying the tool for that.'
+      : 'The fuse panel is screwed shut. Search the desk drawer for a tool.';
   if (!f.fuseIn)
     return 'Hold the glass fuse, then click the open fuse panel.';
   if (!f.powerOn)

@@ -157,6 +157,10 @@ function drawDial(ctx, s) {
     g.addColorStop(0, '#8a6a2a'); g.addColorStop(0.5, '#f0d488'); g.addColorStop(1, '#8a6a2a');
     ctx.fillStyle = g; rr(ctx, wx - 42, cy - 52, 84, 104, 10); ctx.fill();
     ctx.strokeStyle = '#5a4416'; ctx.lineWidth = 2.4; ctx.stroke();
+    if (i === (s.dialWheel ?? 0)) {
+      ctx.strokeStyle = '#ffe9a8'; ctx.lineWidth = 3.4;
+      rr(ctx, wx - 47, cy - 57, 94, 114, 12); ctx.stroke();
+    }
     ctx.fillStyle = 'rgba(44,32,22,0.45)'; ctx.font = '700 26px Georgia, serif';
     ctx.fillText(String((s.dial[i] + 9) % 10), wx, cy - 26);
     ctx.fillText(String((s.dial[i] + 1) % 10), wx, cy + 44);

@@ -19,7 +19,6 @@ const ctx = canvas.getContext('2d');
 const params = new URLSearchParams(location.search);
 let s = createState();
 const mouse = { x: 640, y: 360 };
-let dialWheel = 0;
 let thunderAt = 26;
 
 function restart() {
@@ -94,10 +93,10 @@ function key(k) {
   if ((s.phase === 'win' || s.phase === 'fail') && k === 'Enter') { restart(); return; }
   if (k === 'Escape') { s.overlay = null; s.selected = null; return; }
   if (s.overlay?.type === 'dial') {
-    if (k === 'Tab') dialWheel = (dialWheel + 1) % 3;
-    else if (k === 'ArrowUp' || k === 'ArrowRight') P.turnDial(s, dialWheel, 1);
-    else if (k === 'ArrowDown' || k === 'ArrowLeft') P.turnDial(s, dialWheel, -1);
-    else if (k >= '0' && k <= '9') { s.dial[dialWheel] = Number(k); sfx.dialTick(); }
+    if (k === 'Tab') s.dialWheel = (s.dialWheel + 1) % 3;
+    else if (k === 'ArrowUp' || k === 'ArrowRight') P.turnDial(s, s.dialWheel, 1);
+    else if (k === 'ArrowDown' || k === 'ArrowLeft') P.turnDial(s, s.dialWheel, -1);
+    else if (k >= '0' && k <= '9') { s.dial[s.dialWheel] = Number(k); sfx.dialTick(); }
     else if (k === 'Enter') P.tryDial(s);
     return;
   }

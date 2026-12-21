@@ -28,6 +28,7 @@ export function createState() {
     inventory: [],             // item ids, in pickup order
     selected: null,            // selected inventory item id
     dial: [0, 0, 0],           // combination wheels
+    dialWheel: 0,              // wheel the arrow keys turn
     keypadEntry: '',
     overlay: null,             // {type:'examine'|'dial'|'keypad'|'panel', id?}
     message: '',
